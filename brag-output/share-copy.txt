@@ -1,0 +1,7 @@
+Stop designing and emailing certificates one by one.
+
+Bulk Certificate Generator lets you map spreadsheet data onto custom certificate templates, stamp unique per-recipient verification QR codes, and dispatch them all via Gmail in minutes — 100% client-side with zero server costs and complete data privacy.
+
+👉 Try it free: https://bulkcertificategenerator.netlify.app/
+⭐ Open source on GitHub: https://github.com/eberjohns/bulk_certificate_generator
+

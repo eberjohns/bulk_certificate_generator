@@ -1,0 +1,7 @@
+Still wasting hours formatting certificates and sending individual emails?
+
+Bulk Certificate Generator automates your entire credential workflow: bulk generate thousands of certificates from spreadsheet data, embed unique anti-fraud QR verification codes, and dispatch them automatically via Gmail in seconds.
+
+⚡ 100% Client-Side Privacy. Zero Server Subscriptions.
+💼 Commercial License & Instant Access: https://bulkcertificategenerator.netlify.app/
+

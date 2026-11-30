@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "historyId": "f17a3434-c7d2-494f-9cf8-29c34abad13f",
+  "currentRevision": "039c9361-e2db-4791-a3ca-d12daa5be837",
+  "pendingChanges": false,
+  "files": {
+    "assets/images/logo.png": {
+      "hash": "d656cd45e167258e962e2605f00e149fed20c468dcfcda2f87172660366c034c",
+      "content": "C:\\Users\\Nitto\\.cache\\hyperframes\\history\\f17a3434-c7d2-494f-9cf8-29c34abad13f\\blobs\\d6\\d656cd45e167258e962e2605f00e149fed20c468dcfcda2f87172660366c034c"
+    },
+    "assets/sfx/click.ogg": {
+      "hash": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9",
+      "content": "C:\\Users\\Nitto\\.cache\\hyperframes\\history\\f17a3434-c7d2-494f-9cf8-29c34abad13f\\blobs\\cc\\ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+    },
+    "assets/sfx/drop.ogg": {
+      "hash": "692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af",
+      "content": "C:\\Users\\Nitto\\.cache\\hyperframes\\history\\f17a3434-c7d2-494f-9cf8-29c34abad13f\\blobs\\69\\692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af"
+    },
+    "assets/sfx/success.ogg": {
+      "hash": "f703b6b1c62dae1c246a46d5c2442802588f68be2df4d17e0d65cf7e0dbfc826",
+      "content": "C:\\Users\\Nitto\\.cache\\hyperframes\\history\\f17a3434-c7d2-494f-9cf8-29c34abad13f\\blobs\\f7\\f703b6b1c62dae1c246a46d5c2442802588f68be2df4d17e0d65cf7e0dbfc826"
+    },
+    "assets/sfx/switch.ogg": {
+      "hash": "3b74efad87f1e69dbd1d05c5ad952ab90859b5a3d11da6ec5bd79b4f03b42afa",
+      "content": "C:\\Users\\Nitto\\.cache\\hyperframes\\history\\f17a3434-c7d2-494f-9cf8-29c34abad13f\\blobs\\3b\\3b74efad87f1e69dbd1d05c5ad952ab90859b5a3d11da6ec5bd79b4f03b42afa"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\Nitto\\.cache\\hyperframes\\history\\f17a3434-c7d2-494f-9cf8-29c34abad13f\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "db3fcc4ea68c03621cff9d4ffb8b036d5af839cdb781f25d911bb24279d2cdb4",
+      "content": "C:\\Users\\Nitto\\.cache\\hyperframes\\history\\f17a3434-c7d2-494f-9cf8-29c34abad13f\\blobs\\db\\db3fcc4ea68c03621cff9d4ffb8b036d5af839cdb781f25d911bb24279d2cdb4"
+    },
+    "meta.json": {
+      "hash": "50ecf0adebe3f824f657d7e4132381967e4b23b817730cb28779bfb2dc003378",
+      "content": "C:\\Users\\Nitto\\.cache\\hyperframes\\history\\f17a3434-c7d2-494f-9cf8-29c34abad13f\\blobs\\50\\50ecf0adebe3f824f657d7e4132381967e4b23b817730cb28779bfb2dc003378"
+    },
+    "package.json": {
+      "hash": "73938d0ac31d075f0eade89952bd95e7f886668e9c5be154c6d06397c01eafc9",
+      "content": "C:\\Users\\Nitto\\.cache\\hyperframes\\history\\f17a3434-c7d2-494f-9cf8-29c34abad13f\\blobs\\73\\73938d0ac31d075f0eade89952bd95e7f886668e9c5be154c6d06397c01eafc9"
+    },
+    "assets/music/bgm.mp3": {
+      "hash": "aa56ab1cdcbef6b05566c6a7c114323078580ccf6a740a9e6c6b6c4b40b4389f",
+      "content": "C:\\Users\\Nitto\\.cache\\hyperframes\\history\\f17a3434-c7d2-494f-9cf8-29c34abad13f\\blobs\\aa\\aa56ab1cdcbef6b05566c6a7c114323078580ccf6a740a9e6c6b6c4b40b4389f"
+    }
+  },
+  "revisions": {
+    "039c9361-e2db-4791-a3ca-d12daa5be837": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1794494243486,
+      "endedAt": 1794494243487,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\Nitto\\.cache\\hyperframes\\history\\f17a3434-c7d2-494f-9cf8-29c34abad13f\\blobs\\a6\\a63d2075ca3177b1c9bb22a570e05ea894ae998e5d01ca31c6ef0a94bf1cca84",
+          "after": "C:\\Users\\Nitto\\.cache\\hyperframes\\history\\f17a3434-c7d2-494f-9cf8-29c34abad13f\\blobs\\db\\db3fcc4ea68c03621cff9d4ffb8b036d5af839cdb781f25d911bb24279d2cdb4"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "4eebb986-b21a-41b3-a2ec-1336a1732959"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "4eebb986-b21a-41b3-a2ec-1336a1732959",
+        "scope": "project",
+        "report": "C:\\Users\\Nitto\\Desktop\\repo\\bulk_certificate_generator\\brag-output-2026-11-12-200308\\composition\\.hyperframes\\artifacts\\checks\\4eebb986-b21a-41b3-a2ec-1336a1732959.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1794494197320,
+        "contentHash": "68f6b5f4b2b689e1aaae40519b3eb020c20211f5b71751ec29f73e0b37f5abdb",
+        "revision": null,
+        "inputFingerprint": "49d07e5543e418872d9556587b9152d520d483b3913ad7bd602086e658c1bcaf",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "571c0a62-e5de-4876-96ae-235ebc907061",
+      "completedAt": 1794494285083,
+      "output": "C:\\Users\\Nitto\\Desktop\\repo\\bulk_certificate_generator\\brag-output-2026-11-12-200308\\brag.mp4",
+      "status": "completed",
+      "revision": "039c9361-e2db-4791-a3ca-d12daa5be837"
+    },
+    "retainedRevisions": [
+      "039c9361-e2db-4791-a3ca-d12daa5be837"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}
