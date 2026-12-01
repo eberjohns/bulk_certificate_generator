@@ -213,6 +213,14 @@
                 
                 <button id="sendEmailsBtn" class="primary-btn" style="background-color: var(--primary); box-shadow: 0 4px 10px -2px rgba(99, 102, 241, 0.3);">📧 Send Emails to All</button>
                 <div id="email-status-message" style="margin-top: 10px; color: var(--primary); font-size: 0.85rem; font-weight: 600;"></div>
+
+                <div id="failed-emails-section" style="display: none; margin-top: 10px;">
+                    <details id="failed-emails-details" style="background: rgba(244, 63, 94, 0.06); border: 1px solid rgba(244, 63, 94, 0.25); border-radius: var(--radius-sm); padding: 8px 10px;">
+                        <summary id="failed-emails-summary" style="cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--danger); outline: none;">Failed Emails (0)</summary>
+                        <ul id="failed-emails-list" style="margin: 8px 0 0 0; padding-left: 18px; max-height: 150px; overflow-y: auto; font-size: 0.75rem; color: var(--text-primary); display: flex; flex-direction: column; gap: 4px;"></ul>
+                    </details>
+                    <button id="retryFailedEmailsBtn" class="primary-btn" style="margin-top: 8px; background-color: var(--danger); box-shadow: 0 4px 10px -2px rgba(244, 63, 94, 0.3);">🔁 Resend Failed Emails Only</button>
+                </div>
             </div>
 
             <div class="about-section">
