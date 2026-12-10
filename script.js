@@ -732,41 +732,59 @@ document.getElementById('google-logout-btn').addEventListener('click', (e) => {
     }
 });
 
-// Helper: Build RFC 822 MIME message with a PNG attachment
+// Helper: Encode a UTF-8 string to standard Base64
+function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binary);
+}
+
+// Helper: Wrap Base64 data at 76 characters per line (RFC 2045)
+function wrapBase64(base64Str) {
+    return (base64Str.match(/.{1,76}/g) || []).join('\r\n');
+}
+
+// Helper: Build RFC 822 / RFC 2045 compliant MIME message with a PNG attachment
 function buildMimeMessage(senderEmail, senderName, to, subject, body, base64Png, fileName) {
     const boundary = "boundary_" + Math.random().toString(36).substring(2);
-    const fromHeader = senderName ? `${senderName} <${senderEmail}>` : senderEmail;
-    
+    const fromHeader = senderName
+        ? `=?UTF-8?B?${utf8ToBase64(senderName)}?= <${senderEmail}>`
+        : senderEmail;
+    const safeFileName = fileName.replace(/["\r\n]/g, '');
+
     const parts = [
         `From: ${fromHeader}`,
         `To: ${to}`,
-        `Subject: =?utf-8?B?${btoa(unescape(encodeURIComponent(subject)))}?=`,
+        `Date: ${new Date().toUTCString()}`,
+        `Subject: =?UTF-8?B?${utf8ToBase64(subject)}?=`,
         `MIME-Version: 1.0`,
         `Content-Type: multipart/mixed; boundary="${boundary}"`,
         ``,
         `--${boundary}`,
         `Content-Type: text/plain; charset="UTF-8"`,
-        `Content-Transfer-Encoding: 7bit`,
+        `Content-Transfer-Encoding: base64`,
         ``,
-        body,
+        wrapBase64(utf8ToBase64(body)),
         ``,
         `--${boundary}`,
-        `Content-Type: image/png; name="${fileName}"`,
+        `Content-Type: image/png; name="${safeFileName}"`,
         `Content-Transfer-Encoding: base64`,
-        `Content-Disposition: attachment; filename="${fileName}"`,
+        `Content-Disposition: attachment; filename="${safeFileName}"`,
         ``,
-        base64Png,
+        wrapBase64(base64Png),
         ``,
         `--${boundary}--`
     ];
-    
+
     return parts.join("\r\n");
 }
 
 // Helper: Convert string to base64url format (replace + with -, / with _, remove trailing =)
 function base64urlEncode(str) {
-    const base64 = btoa(unescape(encodeURIComponent(str)));
-    return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return utf8ToBase64(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
 let failedCertificates = [];
@@ -881,8 +899,11 @@ async function sendCertificateBatch(certsToSend) {
 
         emailStatus.innerText = `Sending (${i + 1}/${certsToSend.length})... | Sent: ${successCount}, Failed: ${failCount}`;
 
-        // Wait 800ms between sends to avoid spam thresholds
-        await new Promise(r => setTimeout(r, 800));
+        // Wait 1.5-2.5s between sends to avoid automated burst-spam thresholds
+        if (i < certsToSend.length - 1) {
+            const delayMs = 1500 + Math.floor(Math.random() * 1000);
+            await new Promise(r => setTimeout(r, delayMs));
+        }
     }
 
     emailStatus.innerText = `Completed! Sent: ${successCount}, Failed: ${failCount}`;
