@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Bulk Certificate Generator - Commercial Launch Video</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #080c14;
+        --card-dark: rgba(15, 23, 42, 0.85);
+        --card-border: rgba(255, 255, 255, 0.12);
+        --primary: #6366f1;
+        --violet: #a855f7;
+        --cyan: #38bdf8;
+        --emerald: #10b981;
+        --ink: #ffffff;
+        --ink-sub: #94a3b8;
+        --font-ui: 'Inter', system-ui, sans-serif;
+        --font-serif: 'Playfair Display', serif;
+        --font-script: 'Great Vibes', cursive;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html, body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: var(--font-ui);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        width: 1920px;
+        height: 1080px;
+        position: relative;
+        background-color: #080c14;
+        background-image: 
+          radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.18) 0%, transparent 50%),
+          radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.16) 0%, transparent 50%),
+          radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
+          radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+        background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+        overflow: hidden;
+      }
+
+      /* Audio tags hidden */
+      audio { display: none; }
+
+      /* Scene Base */
+      .scene {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      /* Persistent Commercial Top Bar */
+      .top-nav {
+        position: absolute;
+        top: 36px;
+        left: 60px;
+        right: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 50;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .brand-logo {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(99, 102, 241, 0.5);
+      }
+      .brand-title {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+      .brand-title span {
+        background: linear-gradient(135deg, #818cf8, #c084fc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .top-badge-group {
+        display: flex;
+        gap: 12px;
+      }
+      .pill-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #e2e8f0;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 8px 18px;
+        border-radius: 999px;
+        backdrop-filter: blur(10px);
+      }
+      .pill-badge.neon {
+        background: rgba(99, 102, 241, 0.14);
+        border-color: rgba(129, 140, 248, 0.4);
+        color: #c7d2fe;
+      }
+      .pill-badge.green {
+        background: rgba(16, 185, 129, 0.14);
+        border-color: rgba(52, 211, 153, 0.4);
+        color: #6ee7b7;
+      }
+
+      /* ==================== SCENE 1: COMMERCIAL HOOK ==================== */
+      #scene-1 {
+        z-index: 10;
+      }
+      .hook-tag {
+        background: rgba(244, 63, 94, 0.16);
+        border: 1px solid rgba(244, 63, 94, 0.45);
+        color: #fda4af;
+        font-size: 18px;
+        font-weight: 800;
+        padding: 10px 26px;
+        border-radius: 999px;
+        letter-spacing: 0.08em;
+        margin-bottom: 24px;
+        text-transform: uppercase;
+        box-shadow: 0 4px 20px rgba(244, 63, 94, 0.2);
+      }
+      .hook-headline {
+        font-size: 78px;
+        font-weight: 900;
+        text-align: center;
+        line-height: 1.12;
+        letter-spacing: -0.04em;
+        max-width: 1400px;
+        margin-bottom: 34px;
+      }
+      .gradient-commercial {
+        background: linear-gradient(135deg, #ffffff 20%, #a855f7 60%, #6366f1 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .hook-cards {
+        display: flex;
+        gap: 24px;
+        margin-top: 10px;
+      }
+      .commercial-feature-card {
+        background: rgba(20, 27, 45, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        padding: 18px 30px;
+        border-radius: 16px;
+        font-size: 20px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(14px);
+      }
+      .card-glow-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #a855f7;
+        box-shadow: 0 0 14px #a855f7;
+      }
+      .card-glow-dot.cyan { background: #38bdf8; box-shadow: 0 0 14px #38bdf8; }
+      .card-glow-dot.green { background: #10b981; box-shadow: 0 0 14px #10b981; }
+
+      /* ==================== SCENE 2: BULK CERTIFICATE ENGINE ==================== */
+      #scene-2 {
+        z-index: 11;
+      }
+      .scene-header {
+        position: absolute;
+        top: 96px;
+        text-align: center;
+      }
+      .scene-kicker {
+        color: #c084fc;
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .scene-title {
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+
+      .studio-grid {
+        display: grid;
+        grid-template-columns: 420px 880px 420px;
+        gap: 32px;
+        align-items: center;
+        margin-top: 100px;
+        width: 1800px;
+      }
+
+      /* Glass Panels */
+      .glass-panel {
+        background: rgba(17, 24, 39, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 22px;
+        padding: 30px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(16px);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 22px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .card-icon {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(168, 85, 247, 0.3));
+        border: 1px solid rgba(168, 85, 247, 0.4);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+      }
+      .card-header-text h3 {
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+      .card-header-text p {
+        font-size: 14px;
+        color: #94a3b8;
+      }
+
+      .field-pills {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .field-pill {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(30, 41, 59, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 14px 20px;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      .field-pill.active {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        border-color: #c084fc;
+        color: #ffffff;
+        box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+      }
+      .field-drag-tag {
+        font-size: 13px;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 4px 10px;
+        border-radius: 6px;
+      }
+
+      /* Premium Certificate Canvas Mockup */
+      .cert-container {
+        position: relative;
+        width: 880px;
+        height: 560px;
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.15);
+        padding: 38px 52px;
+        color: #0f172a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+      .cert-border {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        border: 2px solid #d97706;
+        border-radius: 12px;
+        pointer-events: none;
+      }
+      .cert-border-inner {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        border: 1px solid rgba(217, 119, 6, 0.35);
+        border-radius: 8px;
+        pointer-events: none;
+      }
+      .cert-top {
+        text-align: center;
+        margin-top: 14px;
+      }
+      .cert-org {
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #64748b;
+        margin-bottom: 6px;
+      }
+      .cert-title {
+        font-family: var(--font-serif);
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #0f172a;
+        text-transform: uppercase;
+      }
+      .cert-sub {
+        font-size: 16px;
+        color: #64748b;
+        margin-top: 6px;
+      }
+      
+      .cert-recipient-box {
+        text-align: center;
+        width: 100%;
+        margin: 8px 0;
+        position: relative;
+      }
+      .cert-recipient-name {
+        font-family: var(--font-script);
+        font-size: 60px;
+        color: #1e1b4b;
+        line-height: 1;
+        min-height: 65px;
+        display: block;
+      }
+      .cert-line {
+        width: 520px;
+        height: 1px;
+        background: #cbd5e1;
+        margin: 6px auto 0;
+      }
+      .cert-reason {
+        font-size: 15px;
+        color: #475569;
+        margin-top: 8px;
+        max-width: 620px;
+        line-height: 1.4;
+        text-align: center;
+      }
+
+      .cert-bottom {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 0 20px;
+      }
+      .cert-sign-col {
+        text-align: center;
+        width: 160px;
+      }
+      .cert-sign-line {
+        width: 100%;
+        height: 1px;
+        background: #94a3b8;
+        margin-bottom: 6px;
+      }
+      .cert-sign-title {
+        font-size: 13px;
+        color: #64748b;
+        font-weight: 600;
+      }
+      
+      .cert-qr-slot {
+        width: 110px;
+        height: 110px;
+        border: 2px dashed rgba(168, 85, 247, 0.45);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8fafc;
+        position: relative;
+      }
+      .cert-qr-img {
+        width: 94px;
+        height: 94px;
+        display: block;
+      }
+
+      /* Right Batch Stats Card */
+      .metric-number {
+        font-size: 68px;
+        font-weight: 900;
+        color: #10b981;
+        line-height: 1;
+        margin-bottom: 8px;
+        letter-spacing: -0.03em;
+      }
+      .metric-label {
+        font-size: 18px;
+        font-weight: 700;
+        color: #f1f5f9;
+        margin-bottom: 18px;
+      }
+      .progress-bar-bg {
+        width: 100%;
+        height: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .progress-bar-fill {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #6366f1, #a855f7, #10b981);
+        border-radius: 999px;
+      }
+      .metric-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(16, 185, 129, 0.16);
+        color: #34d399;
+        font-size: 15px;
+        font-weight: 700;
+        padding: 8px 14px;
+        border-radius: 8px;
+        margin-top: 18px;
+      }
+
+      /* Animated Flying Drag Ghost */
+      #drag-ghost {
+        position: absolute;
+        z-index: 100;
+        background: linear-gradient(135deg, #6366f1, #a855f7);
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 700;
+        padding: 12px 24px;
+        border-radius: 12px;
+        box-shadow: 0 15px 35px rgba(168, 85, 247, 0.6);
+        pointer-events: none;
+        opacity: 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      /* ==================== SCENE 3: UNIQUE QR CODE ==================== */
+      #scene-3 {
+        z-index: 12;
+      }
+      .qr-focus-layout {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 60px;
+        margin-top: 80px;
+        width: 1600px;
+      }
+      .qr-control-panel {
+        width: 520px;
+      }
+      .qr-control-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .qr-control-label {
+        font-size: 22px;
+        font-weight: 800;
+        color: #ffffff;
+      }
+      .qr-control-sub {
+        font-size: 14px;
+        color: #94a3b8;
+        margin-top: 4px;
+      }
+      .toggle-switch {
+        width: 64px;
+        height: 34px;
+        background: #334155;
+        border-radius: 999px;
+        position: relative;
+        padding: 3px;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+      }
+      .toggle-thumb {
+        width: 28px;
+        height: 28px;
+        background: #ffffff;
+        border-radius: 50%;
+        position: absolute;
+        left: 3px;
+        top: 3px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      }
+      .qr-source-box {
+        background: rgba(30, 41, 59, 0.7);
+        border: 1px solid rgba(168, 85, 247, 0.3);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 22px;
+      }
+      .qr-source-box label {
+        display: block;
+        font-size: 14px;
+        font-weight: 800;
+        color: #c084fc;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 6px;
+      }
+      .qr-source-select {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 18px;
+        color: #ffffff;
+        font-weight: 700;
+      }
+
+      /* Big Magnified QR Showcase */
+      .qr-hero-card {
+        width: 580px;
+        height: 580px;
+        background: #ffffff;
+        border-radius: 28px;
+        box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 40px;
+      }
+      .qr-bracket {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        border-color: #a855f7;
+        border-width: 4px;
+        border-style: solid;
+      }
+      .qr-bracket.tl { top: 24px; left: 24px; border-right: none; border-bottom: none; }
+      .qr-bracket.tr { top: 24px; right: 24px; border-left: none; border-bottom: none; }
+      .qr-bracket.bl { bottom: 24px; left: 24px; border-right: none; border-top: none; }
+      .qr-bracket.br { bottom: 24px; right: 24px; border-left: none; border-top: none; }
+
+      .qr-code-display {
+        width: 340px;
+        height: 340px;
+        position: relative;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .qr-code-svg {
+        width: 320px;
+        height: 320px;
+      }
+      .qr-scan-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 6px;
+        background: linear-gradient(90deg, transparent 0%, #38bdf8 50%, transparent 100%);
+        box-shadow: 0 0 20px #38bdf8;
+        opacity: 0;
+        transform: translateY(0);
+      }
+      .qr-hero-tag {
+        margin-top: 24px;
+        text-align: center;
+        color: #0f172a;
+      }
+      .qr-hero-tag h4 {
+        font-size: 26px;
+        font-weight: 800;
+        color: #0f172a;
+      }
+      .qr-hero-tag p {
+        font-size: 15px;
+        color: #64748b;
+        margin-top: 4px;
+      }
+
+      /* ==================== SCENE 4: GMAIL AUTOMATION ==================== */
+      #scene-4 {
+        z-index: 13;
+      }
+      .gmail-showcase {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 50px;
+        margin-top: 80px;
+        width: 1600px;
+      }
+      .gmail-card {
+        width: 820px;
+      }
+      .google-auth-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(66, 133, 244, 0.12);
+        border: 1px solid rgba(66, 133, 244, 0.35);
+        border-radius: 14px;
+        padding: 14px 22px;
+        margin-bottom: 24px;
+      }
+      .google-auth-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 17px;
+        font-weight: 700;
+        color: #93c5fd;
+      }
+      .google-status-dot {
+        width: 12px;
+        height: 12px;
+        background: #10b981;
+        border-radius: 50%;
+        box-shadow: 0 0 12px #10b981;
+      }
+
+      .email-field-row {
+        margin-bottom: 16px;
+      }
+      .email-field-row label {
+        display: block;
+        font-size: 13px;
+        font-weight: 800;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 6px;
+      }
+      .email-input-box {
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 14px 20px;
+        border-radius: 12px;
+        font-size: 17px;
+        color: #ffffff;
+        font-family: inherit;
+        font-weight: 500;
+      }
+      .attachment-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(168, 85, 247, 0.2);
+        border: 1px solid rgba(168, 85, 247, 0.45);
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #e9d5ff;
+        margin-top: 8px;
+      }
+
+      .send-action-btn {
+        width: 100%;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        border: none;
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 800;
+        padding: 20px;
+        border-radius: 14px;
+        margin-top: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        box-shadow: 0 12px 30px rgba(124, 58, 237, 0.45);
+      }
+
+      /* Live Dispatch Monitor Card */
+      .dispatch-card {
+        width: 480px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .dispatch-header {
+        font-size: 24px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: #ffffff;
+      }
+      .dispatch-stat {
+        font-size: 58px;
+        font-weight: 900;
+        color: #38bdf8;
+        line-height: 1;
+        margin-bottom: 8px;
+        letter-spacing: -0.03em;
+      }
+      .dispatch-sub {
+        font-size: 16px;
+        color: #94a3b8;
+        margin-bottom: 20px;
+      }
+      .success-toast {
+        background: rgba(16, 185, 129, 0.18);
+        border: 1px solid rgba(16, 185, 129, 0.45);
+        color: #34d399;
+        font-size: 18px;
+        font-weight: 700;
+        padding: 16px 22px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        opacity: 0;
+      }
+
+      /* ==================== SCENE 5: COMMERCIAL OUTRO & CTA ==================== */
+      #final-cta {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1920px;
+        height: 1080px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: rgba(8, 12, 20, 0.98);
+        z-index: 90;
+        opacity: 0;
+      }
+      .final-logo {
+        width: 100px;
+        height: 100px;
+        border-radius: 24px;
+        margin-bottom: 22px;
+        box-shadow: 0 15px 45px rgba(168, 85, 247, 0.5);
+      }
+      .final-title {
+        font-size: 72px;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        text-align: center;
+        margin-bottom: 12px;
+        background: linear-gradient(135deg, #ffffff 40%, #c084fc 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .final-sub {
+        font-size: 28px;
+        font-weight: 700;
+        color: #94a3b8;
+        margin-bottom: 38px;
+        text-align: center;
+      }
+      .cta-btn-main {
+        background: linear-gradient(135deg, #6366f1, #a855f7);
+        color: #ffffff;
+        font-size: 26px;
+        font-weight: 800;
+        padding: 22px 60px;
+        border-radius: 999px;
+        box-shadow: 0 15px 50px rgba(168, 85, 247, 0.55);
+        margin-bottom: 28px;
+        letter-spacing: -0.01em;
+      }
+      .final-badges {
+        display: flex;
+        gap: 22px;
+      }
+      .final-badge-item {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #e2e8f0;
+        font-size: 17px;
+        font-weight: 700;
+        padding: 12px 26px;
+        border-radius: 999px;
+      }
+
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="20"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Audio Track -->
+      <audio id="bgm" data-start="0" data-duration="20" data-volume="0.8" data-fade-out="1.5" src="assets/music/bgm.mp3"></audio>
+      <audio id="sfx-drop" data-start="3.2" data-duration="0.15" data-volume="0.7" src="assets/sfx/drop.ogg"></audio>
+      <audio id="sfx-snap" data-start="4.8" data-duration="0.15" data-volume="0.7" src="assets/sfx/click.ogg"></audio>
+      <audio id="sfx-switch" data-start="8.8" data-duration="0.65" data-volume="0.7" src="assets/sfx/switch.ogg"></audio>
+      <audio id="sfx-send" data-start="14.3" data-duration="0.15" data-volume="0.8" src="assets/sfx/click.ogg"></audio>
+      <audio id="sfx-success" data-start="16.5" data-duration="0.05" data-volume="0.9" src="assets/sfx/success.ogg"></audio>
+
+      <!-- Top Persistent Navigation Header -->
+      <div class="top-nav clip" data-start="0" data-duration="17.0">
+        <div class="brand">
+          <img src="assets/images/logo.png" alt="Logo" class="brand-logo">
+          <div class="brand-title">bulkcertificate<span>generator</span></div>
+        </div>
+        <div class="top-badge-group">
+          <div class="pill-badge neon">⚡ Commercial Grade Automation</div>
+          <div class="pill-badge green">🔒 100% Privacy • Zero Server Costs</div>
+        </div>
+      </div>
+
+      <!-- Ghost drag placeholder element -->
+      <div id="drag-ghost" data-layout-ignore="true">
+        <span>+</span> {Name}
+      </div>
+
+      <!-- ==================== SCENE 1: COMMERCIAL HOOK (0.0s - 3.0s) ==================== -->
+      <div id="scene-1" class="scene clip" data-start="0" data-duration="3.0">
+        <div class="hook-tag" id="hook-tag">The Manual Certificate Bottleneck</div>
+        <h1 class="hook-headline" id="hook-title">
+          WASTING HOURS CREATING CERTIFICATES<br>
+          <span class="gradient-commercial">& EMAILING THEM MANUALLY?</span>
+        </h1>
+        <div class="hook-cards" id="hook-cards">
+          <div class="commercial-feature-card">
+            <div class="card-glow-dot"></div>
+            <span>Instant Bulk Generation</span>
+          </div>
+          <div class="commercial-feature-card">
+            <div class="card-glow-dot cyan"></div>
+            <span>Unique Anti-Fraud QR Codes</span>
+          </div>
+          <div class="commercial-feature-card">
+            <div class="card-glow-dot green"></div>
+            <span>Automated 1-Click Gmail Dispatch</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SCENE 2: FEATURE 1 (3.0s - 8.5s) ==================== -->
+      <div id="scene-2" class="scene clip" data-start="3.0" data-duration="5.5">
+        <div class="scene-header" id="s2-header">
+          <div class="scene-kicker">FEATURE 01 // BULK GENERATION ENGINE</div>
+          <h2 class="scene-title">Import Data. Drag & Place Fields Instantly.</h2>
+        </div>
+
+        <div class="studio-grid" id="s2-grid">
+          <!-- Left Panel: Columns -->
+          <div class="glass-panel" id="s2-left-panel">
+            <div class="card-header">
+              <div class="card-icon">📊</div>
+              <div class="card-header-text">
+                <h3>event_attendees.csv</h3>
+                <p data-layout-ignore="true">1,000 Records Ready</p>
+              </div>
+            </div>
+            <div class="field-pills">
+              <div class="field-pill active" id="field-name-btn">
+                <span>+ {Name}</span>
+                <span class="field-drag-tag" data-layout-ignore="true">Drag to Canvas</span>
+              </div>
+              <div class="field-pill">
+                <span>+ {Course}</span>
+                <span class="field-drag-tag" data-layout-ignore="true">Column B</span>
+              </div>
+              <div class="field-pill">
+                <span>+ {Date}</span>
+                <span class="field-drag-tag" data-layout-ignore="true">Column C</span>
+              </div>
+              <div class="field-pill">
+                <span>+ {Credential_ID}</span>
+                <span class="field-drag-tag" data-layout-ignore="true">Column D</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center: Certificate Canvas Mockup -->
+          <div class="cert-container" id="s2-cert">
+            <div class="cert-border"></div>
+            <div class="cert-border-inner"></div>
+            
+            <div class="cert-top">
+              <div class="cert-org" data-layout-ignore="true">Global Executive Institute</div>
+              <h3 class="cert-title">Certificate of Achievement</h3>
+              <p class="cert-sub" data-layout-ignore="true">This is proudly conferred upon</p>
+            </div>
+
+            <div class="cert-recipient-box">
+              <span class="cert-recipient-name" id="s2-cert-name">Alexander Wright</span>
+              <div class="cert-line"></div>
+              <p class="cert-reason" data-layout-ignore="true">for demonstrated mastery and outstanding achievement in the Enterprise Leadership Program.</p>
+            </div>
+
+            <div class="cert-bottom">
+              <div class="cert-sign-col">
+                <div class="cert-sign-line"></div>
+                <div class="cert-sign-title" data-layout-ignore="true">Executive Director</div>
+              </div>
+
+              <div class="cert-qr-slot" id="s2-qr-slot">
+                <svg class="cert-qr-img" viewBox="0 0 100 100" fill="none">
+                  <rect width="100" height="100" fill="white"/>
+                  <rect x="10" y="10" width="30" height="30" fill="#0f172a"/>
+                  <rect x="16" y="16" width="18" height="18" fill="white"/>
+                  <rect x="20" y="20" width="10" height="10" fill="#0f172a"/>
+                  <rect x="60" y="10" width="30" height="30" fill="#0f172a"/>
+                  <rect x="66" y="16" width="18" height="18" fill="white"/>
+                  <rect x="70" y="20" width="10" height="10" fill="#0f172a"/>
+                  <rect x="10" y="60" width="30" height="30" fill="#0f172a"/>
+                  <rect x="16" y="66" width="18" height="18" fill="white"/>
+                  <rect x="20" y="70" width="10" height="10" fill="#0f172a"/>
+                  <rect x="46" y="12" width="8" height="16" fill="#0f172a"/>
+                  <rect x="46" y="40" width="16" height="8" fill="#0f172a"/>
+                  <rect x="70" y="46" width="16" height="16" fill="#0f172a"/>
+                  <rect x="46" y="66" width="12" height="24" fill="#0f172a"/>
+                  <rect x="66" y="70" width="20" height="8" fill="#0f172a"/>
+                </svg>
+              </div>
+
+              <div class="cert-sign-col">
+                <div class="cert-sign-line"></div>
+                <div class="cert-sign-title" data-layout-ignore="true">Verified Credential</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Batch Generation Stats -->
+          <div class="glass-panel" id="s2-right-panel">
+            <div class="metric-number" id="s2-counter">1,000</div>
+            <div class="metric-label">High-Resolution Certificates Generated</div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="s2-progress"></div>
+            </div>
+            <div class="metric-badge">
+              <span>⚡</span> Processed in Seconds in RAM
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SCENE 3: FEATURE 2 (8.5s - 14.0s) ==================== -->
+      <div id="scene-3" class="scene clip" data-start="8.5" data-duration="5.5">
+        <div class="scene-header" id="s3-header">
+          <div class="scene-kicker">FEATURE 02 // ANTI-FRAUD VERIFICATION</div>
+          <h2 class="scene-title">Dynamic Unique QR Verification Per Attendee</h2>
+        </div>
+
+        <div class="qr-focus-layout" id="s3-layout">
+          <!-- Left: QR Toggle & Controls -->
+          <div class="glass-panel qr-control-panel" id="s3-panel">
+            <div class="qr-control-row">
+              <div>
+                <div class="qr-control-label">Enable QR Verification</div>
+                <div class="qr-control-sub" data-layout-ignore="true">Dynamic per-recipient security hash</div>
+              </div>
+              <div class="toggle-switch" id="s3-toggle">
+                <div class="toggle-thumb" id="s3-thumb"></div>
+              </div>
+            </div>
+
+            <div class="qr-source-box">
+              <label data-layout-ignore="true">Linked Verification Source</label>
+              <div class="qr-source-select">
+                <span>Unique_Credential_ID</span>
+                <span style="color: #10b981;">✓ Synced</span>
+              </div>
+            </div>
+
+            <div class="commercial-feature-card" style="padding: 14px 20px; font-size: 16px; border-color: rgba(16, 185, 129, 0.35);">
+              <div class="card-glow-dot green"></div>
+              <span>Instant Public Authentication Portal</span>
+            </div>
+          </div>
+
+          <!-- Right: Magnified QR Hero View -->
+          <div class="qr-hero-card" id="s3-card">
+            <div class="qr-bracket tl"></div>
+            <div class="qr-bracket tr"></div>
+            <div class="qr-bracket bl"></div>
+            <div class="qr-bracket br"></div>
+
+            <div class="qr-code-display">
+              <div class="qr-scan-line" id="s3-scan-line"></div>
+              <svg class="qr-code-svg" viewBox="0 0 100 100" fill="none">
+                <rect width="100" height="100" fill="white"/>
+                <rect x="8" y="8" width="32" height="32" fill="#0f172a"/>
+                <rect x="14" y="14" width="20" height="20" fill="white"/>
+                <rect x="18" y="18" width="12" height="12" fill="#0f172a"/>
+                <rect x="60" y="8" width="32" height="32" fill="#0f172a"/>
+                <rect x="66" y="14" width="20" height="20" fill="white"/>
+                <rect x="70" y="18" width="12" height="12" fill="#0f172a"/>
+                <rect x="8" y="60" width="32" height="32" fill="#0f172a"/>
+                <rect x="14" y="66" width="20" height="20" fill="white"/>
+                <rect x="18" y="70" width="12" height="12" fill="#0f172a"/>
+                <rect x="46" y="10" width="8" height="20" fill="#0f172a"/>
+                <rect x="44" y="44" width="16" height="10" fill="#0f172a"/>
+                <rect x="68" y="46" width="20" height="18" fill="#0f172a"/>
+                <rect x="46" y="66" width="14" height="26" fill="#0f172a"/>
+                <rect x="66" y="72" width="24" height="10" fill="#0f172a"/>
+                <rect x="10" y="46" width="16" height="8" fill="#0f172a"/>
+              </svg>
+            </div>
+
+            <div class="qr-hero-tag">
+              <h4>Unique ID: #AUTH-99420-EX</h4>
+              <p data-layout-ignore="true">Instant Verification & Authenticity Check</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SCENE 4: GMAIL AUTOMATION (14.0s - 17.0s) ==================== -->
+      <div id="scene-4" class="scene clip" data-start="14.0" data-duration="3.0">
+        <div class="scene-header" id="s4-header">
+          <div class="scene-kicker">FEATURE 03 // 1-CLICK AUTOMATED DISPATCH</div>
+          <h2 class="scene-title">Send Directly From Your Own Gmail Account</h2>
+        </div>
+
+        <div class="gmail-showcase" id="s4-showcase">
+          <!-- Left: Compose & Trigger -->
+          <div class="glass-panel gmail-card" id="s4-gmail-card">
+            <div class="google-auth-bar">
+              <div class="google-auth-left">
+                <svg width="22" height="22" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.63-.06-1.25-.16-1.84H9v3.47h4.84c-.21 1.12-.84 2.07-1.8 2.7v2.24h2.9c1.7-1.57 2.7-3.88 2.7-6.57z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.23l-2.9-2.24c-.8.54-1.84.87-3.06.87-2.35 0-4.34-1.58-5.05-3.71H.92v2.32C2.4 15.96 5.48 18 9 18z"/><path fill="#FBBC05" d="M3.95 10.7c-.18-.54-.28-1.12-.28-1.7s.1-1.16.28-1.7V4.98H.92C.33 6.18 0 7.55 0 9s.33 2.82.92 4.02l3.03-2.32z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35L15 2.1C13.46.66 11.42 0 9 0 5.48 0 2.4 2.04.92 4.98l3.03 2.32C4.66 5.16 6.65 3.58 9 3.58z"/></svg>
+                <span>enterprise@events.org (Authenticated)</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <div class="google-status-dot"></div>
+                <span style="font-size: 14px; color: #6ee7b7; font-weight: 700;">Live Connection</span>
+              </div>
+            </div>
+
+            <div class="email-field-row">
+              <label data-layout-ignore="true">Recipient Column</label>
+              <div class="email-input-box">Column [Attendee_Email]</div>
+            </div>
+
+            <div class="email-field-row">
+              <label data-layout-ignore="true">Personalized Subject</label>
+              <div class="email-input-box">Your Official Certificate for {Event_Name}</div>
+            </div>
+
+            <div class="email-field-row">
+              <label data-layout-ignore="true">Attachment</label>
+              <div class="attachment-pill">
+                <span>📎</span> {Name}_Verified_Certificate.png
+              </div>
+            </div>
+
+            <button class="send-action-btn" id="s4-send-btn">
+              <span>🚀</span> Dispatch to All Recipients (1,000)
+            </button>
+          </div>
+
+          <!-- Right: Real-time Dispatch Progress -->
+          <div class="glass-panel dispatch-card" id="s4-dispatch-card">
+            <div class="dispatch-header">Automated Delivery Queue</div>
+            <div class="dispatch-stat" id="s4-dispatch-num">0 / 1,000</div>
+            <div class="dispatch-sub">High-speed personalized email dispatch...</div>
+            <div class="progress-bar-bg" style="height: 14px; margin-bottom: 24px;">
+              <div class="progress-bar-fill" id="s4-email-progress"></div>
+            </div>
+            <div class="success-toast" id="s4-toast">
+              <span>✓</span> 1,000 / 1,000 Delivered Successfully!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SCENE 5: COMMERCIAL OUTRO (17.0s - 20.0s) ==================== -->
+      <div id="final-cta" class="clip" data-start="17.0" data-duration="3.0">
+        <img src="assets/images/logo.png" alt="Logo" class="final-logo" id="f-logo">
+        <h2 class="final-title" id="f-title">BULK CERTIFICATE GENERATOR</h2>
+        <p class="final-sub" id="f-sub">The Premier All-in-One Certificate Automation Suite</p>
+        <div class="cta-btn-main" id="f-btn">Get Instant Access • Commercial License</div>
+        <div class="final-badges" id="f-badges">
+          <div class="final-badge-item">⚡ 100% Client-Side RAM Processing</div>
+          <div class="final-badge-item">🛡️ Anti-Fraud QR Verification</div>
+          <div class="final-badge-item">💼 Enterprise Ready</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- GSAP Animation Script -->
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // ==================== SCENE 1 TIMELINE (0.0s - 3.0s) ====================
+      tl.fromTo("#hook-tag", 
+        { opacity: 0, y: -20, scale: 0.9 }, 
+        { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 
+        0.1
+      );
+      tl.fromTo("#hook-title", 
+        { opacity: 0, y: 30, scale: 0.95 }, 
+        { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 
+        0.3
+      );
+      tl.fromTo("#hook-cards .commercial-feature-card", 
+        { opacity: 0, y: 25 }, 
+        { opacity: 1, y: 0, stagger: 0.15, duration: 0.5, ease: "power2.out" }, 
+        0.8
+      );
+      // Exit Scene 1
+      tl.to("#scene-1", 
+        { opacity: 0, scale: 1.05, filter: "blur(8px)", duration: 0.4, ease: "power2.in" }, 
+        2.6
+      );
+
+      // ==================== SCENE 2 TIMELINE (3.0s - 8.5s) ====================
+      // Scene entrance // beat-locked: 3.02s
+      tl.fromTo("#s2-header", 
+        { opacity: 0, y: -25 }, 
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 
+        3.0
+      );
+      tl.fromTo("#s2-left-panel", 
+        { opacity: 0, x: -60 }, 
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 
+        3.2
+      );
+      tl.fromTo("#s2-cert", 
+        { opacity: 0, y: 40, scale: 0.94 }, 
+        { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 
+        3.3
+      );
+      tl.fromTo("#s2-right-panel", 
+        { opacity: 0, x: 60 }, 
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 
+        3.5
+      );
+
+      // Drag interaction simulation
+      tl.fromTo("#drag-ghost", 
+        { opacity: 0, x: 300, y: 480, scale: 0.8 }, 
+        { opacity: 1, scale: 1.1, duration: 0.3, ease: "back.out(2)" }, 
+        4.2
+      );
+      tl.to("#drag-ghost", 
+        { x: 960, y: 550, scale: 1, duration: 0.7, ease: "power2.inOut" }, 
+        4.5
+      );
+      tl.to("#drag-ghost", 
+        { opacity: 0, scale: 0.5, duration: 0.2 }, 
+        5.2
+      );
+
+      // Name transforms dynamically on certificate
+      tl.fromTo("#s2-cert-name", 
+        { scale: 0.5, opacity: 0 }, 
+        { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 
+        5.2
+      );
+      // Rapid sample cycle
+      tl.set("#s2-cert-name", { textContent: "Elena Rostova" }, 5.8);
+      tl.set("#s2-cert-name", { textContent: "Marcus Vance" }, 6.4);
+      tl.set("#s2-cert-name", { textContent: "Sarah Jenkins" }, 7.0);
+
+      // Counter progress animation
+      tl.fromTo("#s2-progress", 
+        { width: "0%" }, 
+        { width: "100%", duration: 2.2, ease: "power2.out" }, 
+        5.2
+      );
+      const counterObj = { count: 1 };
+      tl.to(counterObj, {
+        count: 1000,
+        duration: 2.2,
+        ease: "power2.out",
+        onUpdate: () => {
+          const el = document.getElementById("s2-counter");
+          if (el) el.textContent = Math.round(counterObj.count).toLocaleString();
+        }
+      }, 5.2);
+
+      // Exit Scene 2
+      tl.to("#scene-2", 
+        { opacity: 0, scale: 0.96, duration: 0.4, ease: "power2.in" }, 
+        8.1
+      );
+
+      // ==================== SCENE 3 TIMELINE (8.5s - 14.0s) ====================
+      // Scene 3 entrance // beat-locked: 8.52s
+      tl.fromTo("#s3-header", 
+        { opacity: 0, y: -25 }, 
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 
+        8.5
+      );
+      tl.fromTo("#s3-panel", 
+        { opacity: 0, x: -50 }, 
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 
+        8.7
+      );
+      tl.fromTo("#s3-card", 
+        { opacity: 0, x: 50, scale: 0.95 }, 
+        { opacity: 1, x: 0, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, 
+        8.8
+      );
+
+      // Toggle switch animation
+      tl.to("#s3-toggle", 
+        { backgroundColor: "#10b981", duration: 0.3 }, 
+        9.2
+      );
+      tl.to("#s3-thumb", 
+        { x: 30, duration: 0.3, ease: "back.out(1.7)" }, 
+        9.2
+      );
+
+      // QR Scan laser sweep using transform y
+      tl.fromTo("#s3-scan-line", 
+        { opacity: 1, y: 0 }, 
+        { y: 335, duration: 1.2, ease: "power1.inOut", repeat: 2 }, 
+        9.6
+      );
+
+      // Brackets pulse
+      tl.fromTo(".qr-bracket", 
+        { scale: 0.8, opacity: 0.4 }, 
+        { scale: 1, opacity: 1, duration: 0.4, stagger: 0.08, ease: "back.out(2)" }, 
+        9.5
+      );
+
+      // Exit Scene 3
+      tl.to("#scene-3", 
+        { opacity: 0, scale: 0.95, duration: 0.4, ease: "power2.in" }, 
+        13.6
+      );
+
+      // ==================== SCENE 4 TIMELINE (14.0s - 17.2s) ====================
+      // Scene 4 entrance // beat-locked: 14.02s
+      tl.fromTo("#s4-header", 
+        { opacity: 0, y: -25 }, 
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 
+        14.0
+      );
+      tl.fromTo("#s4-gmail-card", 
+        { opacity: 0, x: -50 }, 
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 
+        14.1
+      );
+      tl.fromTo("#s4-dispatch-card", 
+        { opacity: 0, x: 50 }, 
+        { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 
+        14.2
+      );
+
+      // Send Button press effect
+      tl.to("#s4-send-btn", 
+        { scale: 0.96, duration: 0.15, yoyo: true, repeat: 1, ease: "power1.inOut" }, 
+        14.8
+      );
+
+      // Email dispatch progress
+      tl.fromTo("#s4-email-progress", 
+        { width: "0%" }, 
+        { width: "100%", duration: 1.8, ease: "power2.out" }, 
+        15.0
+      );
+      const emailObj = { sent: 0 };
+      tl.to(emailObj, {
+        sent: 1000,
+        duration: 1.8,
+        ease: "power2.out",
+        onUpdate: () => {
+          const el = document.getElementById("s4-dispatch-num");
+          if (el) el.textContent = `${Math.round(emailObj.sent).toLocaleString()} / 1,000`;
+        }
+      }, 15.0);
+
+      // Toast appearance
+      tl.fromTo("#s4-toast", 
+        { opacity: 0, y: 15, scale: 0.9 }, 
+        { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 
+        16.3
+      );
+
+      // Exit Scene 4
+      tl.to("#scene-4", 
+        { opacity: 0, scale: 0.95, duration: 0.25, ease: "power2.in" }, 
+        16.75
+      );
+
+      // ==================== SCENE 5: COMMERCIAL OUTRO (17.0s - 20.0s) ====================
+      // Final reveal // beat-locked: 17.02s
+      tl.fromTo("#final-cta", 
+        { opacity: 0, scale: 1.05 }, 
+        { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 
+        17.0
+      );
+      tl.fromTo("#f-logo", 
+        { scale: 0, rotation: -20 }, 
+        { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 
+        17.1
+      );
+      tl.fromTo("#f-title", 
+        { opacity: 0, y: 20 }, 
+        { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 
+        17.2
+      );
+      tl.fromTo("#f-sub", 
+        { opacity: 0, y: 15 }, 
+        { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 
+        17.3
+      );
+      tl.fromTo("#f-btn", 
+        { scale: 0.85, opacity: 0 }, 
+        { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.2)" }, 
+        17.5
+      );
+      tl.fromTo("#f-badges .final-badge-item", 
+        { opacity: 0, y: 15 }, 
+        { opacity: 1, y: 0, stagger: 0.08, duration: 0.35, ease: "power2.out" }, 
+        17.7
+      );
+
+      // Audio-reactive visual subtle breath
+      tl.to("#root", {
+        boxShadow: "inset 0 0 100px rgba(168, 85, 247, 0.25)",
+        duration: 1.0,
+        yoyo: true,
+        repeat: -1,
+        ease: "sine.inOut"
+      }, 0);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

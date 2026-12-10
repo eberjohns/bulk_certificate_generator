@@ -678,7 +678,7 @@ let userEmail = '';
 window.initGoogleAuth = () => {
     try {
         tokenClient = google.accounts.oauth2.initTokenClient({
-            client_id: '972249221035-787q8a3ijndkr71d5c42alj0jbca81b1.apps.googleusercontent.com',
+            client_id: '847931257628-mt0p1l27t6hqldcnl5isp9dambequvp8.apps.googleusercontent.com',
             scope: 'https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/userinfo.email',
             callback: async (response) => {
                 if (response.error !== undefined) {
@@ -769,44 +769,78 @@ function base64urlEncode(str) {
     return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-// Send Bulk Emails via Gmail REST API
-document.getElementById('sendEmailsBtn').addEventListener('click', async function() {
+let failedCertificates = [];
+
+function updateFailedEmailsUi() {
+    const section = document.getElementById('failed-emails-section');
+    const summary = document.getElementById('failed-emails-summary');
+    const list = document.getElementById('failed-emails-list');
+    if (!section || !summary || !list) return;
+
+    if (failedCertificates.length === 0) {
+        section.style.display = 'none';
+        list.innerHTML = '';
+        return;
+    }
+
+    section.style.display = 'block';
+    summary.innerText = `Failed Emails (${failedCertificates.length}) — click to view`;
+    list.innerHTML = '';
+
+    failedCertificates.forEach(({ recipient, reason }) => {
+        const li = document.createElement('li');
+        li.textContent = reason ? `${recipient} (${reason})` : recipient;
+        list.appendChild(li);
+    });
+}
+
+async function sendCertificateBatch(certsToSend) {
     if (!accessToken) {
         alert("Please connect your Google Account first.");
         return;
     }
-    if (generatedCertificates.length === 0) {
-        alert("Please generate certificates first.");
+    if (!certsToSend || certsToSend.length === 0) {
+        alert("No certificates to send.");
         return;
     }
-    
+
     const emailCol = document.getElementById('emailColumnSelect').value;
     const senderName = document.getElementById('emailSenderName').value.trim();
     const subjectPattern = document.getElementById('emailSubject').value.trim() || "Your Certificate";
     const bodyPattern = document.getElementById('emailBody').value;
-    
+
     const emailStatus = document.getElementById('email-status-message');
     const sendBtn = document.getElementById('sendEmailsBtn');
-    
+    const retryBtn = document.getElementById('retryFailedEmailsBtn');
+
     sendBtn.disabled = true;
     sendBtn.style.opacity = '0.7';
-    
+    if (retryBtn) {
+        retryBtn.disabled = true;
+        retryBtn.style.opacity = '0.7';
+    }
+
     let successCount = 0;
     let failCount = 0;
-    
-    for (let i = 0; i < generatedCertificates.length; i++) {
-        const cert = generatedCertificates[i];
+    failedCertificates = [];
+    updateFailedEmailsUi();
+
+    for (let i = 0; i < certsToSend.length; i++) {
+        const cert = certsToSend[i];
         const row = cert.row;
         const recipient = String(row[emailCol] || '').trim();
-        
+
         if (!recipient) {
             console.warn(`Skipping index ${i}: No email address found in column '${emailCol}'`);
             failCount++;
+            failedCertificates.push({ cert, recipient: `(Row ${i + 1}: missing email)`, reason: 'Empty email' });
+            updateFailedEmailsUi();
+            emailStatus.innerText = `Sending (${i + 1}/${certsToSend.length})... | Sent: ${successCount}, Failed: ${failCount}`;
             continue;
         }
-        
-        emailStatus.innerText = `Sending email (${i + 1}/${generatedCertificates.length}) to ${recipient}...`;
-        
+
+        emailStatus.innerText = `Sending (${i + 1}/${certsToSend.length}) to ${recipient}... | Sent: ${successCount}, Failed: ${failCount}`;
+
         // Customize subject/body using row placeholders
         let subject = subjectPattern;
         let body = bodyPattern;
@@ -815,11 +849,11 @@ document.getElementById('sendEmailsBtn').addEventListener('click', async functio
             subject = subject.replace(regex, String(row[h] || ''));
             body = body.replace(regex, String(row[h] || ''));
         });
-        
+
         const rawBase64 = cert.dataUrl.split(',')[1];
         const mimeMsg = buildMimeMessage(userEmail, senderName, recipient, subject, body, rawBase64, `${cert.fileName}.png`);
         const base64UrlMsg = base64urlEncode(mimeMsg);
-        
+
         try {
             const response = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
                 method: 'POST',
@@ -831,7 +865,7 @@ document.getElementById('sendEmailsBtn').addEventListener('click', async functio
                     raw: base64UrlMsg
                 })
             });
-            
+
             if (response.ok) {
                 successCount++;
             } else {
@@ -841,15 +875,39 @@ document.getElementById('sendEmailsBtn').addEventListener('click', async functio
         } catch (err) {
             console.error(`Failed to send email to ${recipient}:`, err);
             failCount++;
+            failedCertificates.push({ cert, recipient, reason: err.message });
+            updateFailedEmailsUi();
         }
-        
+
+        emailStatus.innerText = `Sending (${i + 1}/${certsToSend.length})... | Sent: ${successCount}, Failed: ${failCount}`;
+
         // Wait 800ms between sends to avoid spam thresholds
         await new Promise(r => setTimeout(r, 800));
     }
-    
+
     emailStatus.innerText = `Completed! Sent: ${successCount}, Failed: ${failCount}`;
     sendBtn.disabled = false;
     sendBtn.style.opacity = '1';
+    if (retryBtn) {
+        retryBtn.disabled = false;
+        retryBtn.style.opacity = '1';
+    }
+}
+
+// Send Bulk Emails via Gmail REST API
+document.getElementById('sendEmailsBtn').addEventListener('click', () => {
+    if (generatedCertificates.length === 0) {
+        alert("Please generate certificates first.");
+        return;
+    }
+    sendCertificateBatch(generatedCertificates);
+});
+
+// Resend only failed emails
+document.getElementById('retryFailedEmailsBtn').addEventListener('click', () => {
+    if (failedCertificates.length === 0) return;
+    const toRetry = failedCertificates.map(item => item.cert);
+    sendCertificateBatch(toRetry);
 });
 
 // Poll to check when Google SDK is loaded, then initialize
